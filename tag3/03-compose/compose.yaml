@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootgeheim
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wpuser
+      MARIADB_PASSWORD: wpgeheim
+    volumes:
+      - db-daten:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6.7-apache
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wpgeheim
+      WORDPRESS_DB_NAME: wordpress
+      # Nur für Codespaces nötig, damit WordPress die richtige Adresse kennt
+      WORDPRESS_CONFIG_EXTRA: |
+        if (!empty($$_SERVER['HTTP_X_FORWARDED_HOST'])) {
+            $$_SERVER['HTTP_HOST'] = $$_SERVER['HTTP_X_FORWARDED_HOST'];
+            $$_SERVER['HTTPS'] = 'on';
+            define('WP_HOME', 'https://' . $$_SERVER['HTTP_HOST']);
+            define('WP_SITEURL', 'https://' . $$_SERVER['HTTP_HOST']);
+        }
+    volumes:
+      - wp-dateien:/var/www/html
+
+volumes:
+  db-daten:
+  wp-dateien:
