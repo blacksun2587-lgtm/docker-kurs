@@ -21,6 +21,7 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 1. Woran erkennst du ein offizielles Image („Docker Official Image“)? Warum ist das wichtig?  weil diese Images regelmäßig aktualisiert,überprüft und bestimmte Sicherheitsstandards erfüllt werden.
 3. Wie oft wurde nginx heruntergeladen?  1B+ über 1 Milliarde mal.
 5. Such zusätzlich nach `mariadb` und `wordpress`. Sind das auch offizielle Images?
+   
 | Image     | Docker Official Image | Downloads | Funktion                    |
 | --------- | --------------------- | --------- | --------------------------- |
 | nginx     | Ja                    | 1B+       | Webserver                   |
