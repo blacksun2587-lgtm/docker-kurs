@@ -58,10 +58,50 @@ Ein Image-Name besteht aus Name und Tag, getrennt durch einen Doppelpunkt: `ngin
    docker pull nginx:latest
    docker images nginx
    ```
+| Image | Speicherplatz | Content Size |
+|---|---:|---:|
+| nginx:1.27 | 282 MB | 75,5 MB |
+| nginx:1.27-alpine | 74,5 MB | 21,9 MB |
+| nginx:latest | 244 MB | 66,9 MB |
 
-3. Welche Variante ist am kleinsten? Was bedeutet „alpine“?
-4. Eine Versionsnummer wie `1.27.3` hat drei Teile. Was könnten die bedeuten?
-5. Ein Kollege schreibt in alle Anleitungen nur `nginx` ohne Tag. Welches Problem bekommt er in einem Jahr?
+### 3. Welche Variante ist am kleinsten? Was bedeutet „alpine“?
+
+Die kleinste Variante ist nginx:1.27-alpine mit 74,5 MB.
+
+Alpine ist eine besonders schlanke Linux-Distribution, die nur die
+wichtigsten Systemkomponenten enthält.
+
+Vorteile:
+- Geringerer Speicherbedarf
+- Schnellere Downloads
+- Weniger vorinstallierte Pakete
+- Potenziell kleinere Angriffsfläche
+
+### 4. Was bedeuten die drei Teile der Versionsnummer 1.27.3?
+
+Nach dem Prinzip der semantischen Versionierung:
+
+- 1 (Major) = Hauptversion, grundlegende Änderungen
+- 27 (Minor) = Nebenversion, neue Funktionen und Erweiterungen
+- 3 (Patch) = Fehlerbehebungen und Sicherheitsupdates
+
+Die genaue Bedeutung kann je nach Softwareprojekt abweichen.
+
+### 5. Welches Problem entsteht, wenn nur nginx ohne Tag verwendet wird?
+
+Ohne Angabe eines Tags verwendet Docker automatisch den Tag „latest“.
+
+In einem Jahr kann dieser Tag auf eine andere Version verweisen.
+Dadurch können folgende Probleme entstehen:
+
+- Kompatibilitätsprobleme
+- Veränderte Funktionen
+- Fehlerhafte Konfigurationen
+- Nicht mehr reproduzierbare Installationen
+
+Lösung:
+Eine feste Versionsnummer angeben, beispielsweise nginx:1.27.3.
+Dadurch lässt sich die verwendete Softwareversion besser kontrollieren.
 
 ## Teil D: Der erste Test
 
