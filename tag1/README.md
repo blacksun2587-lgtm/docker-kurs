@@ -6,7 +6,7 @@ Arbeitet zu zweit. Füllt die Tabelle nach der Einführung aus. Danach vergleich
 
 | Frage | Virtuelle Maschine | Container |
 |---|---|---|
-| Hat ein eigenes, vollständiges Betriebssystem? | | |
+| Hat ein eigenes, vollständiges Betriebssystem? |ja |nein |
 | Wie lange dauert der Start ungefähr? | | |
 | Wie groß ist so etwas ungefähr? | | |
 | Wie viele passen auf einen Rechner? | | |
