@@ -18,9 +18,15 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 
 Öffne https://hub.docker.com und such nach `nginx`.
 
-1. Woran erkennst du ein offizielles Image („Docker Official Image“)? Warum ist das wichtig?  weil diese Images regelmäßig aktualisiert,überprüft und bestimmte Sicherheitsstandards erfüllt werden.
-3. Wie oft wurde nginx heruntergeladen?  1B+ über 1 Milliarde mal.
-5. Such zusätzlich nach `mariadb` und `wordpress`. Sind das auch offizielle Images?
+1. Woran erkennst du ein offizielles Image („Docker Official Image“)? Warum ist das wichtig?
+  
+   weil diese Images regelmäßig aktualisiert,überprüft und bestimmte Sicherheitsstandards erfüllt werden.
+
+2. Wie oft wurde nginx heruntergeladen? 
+
+1B+ über 1 Milliarde mal.
+
+3. Such zusätzlich nach `mariadb` und `wordpress`. Sind das auch offizielle Images?
    
 | Image     | Docker Official Image | Downloads | Funktion                    |
 | --------- | --------------------- | --------- | --------------------------- |
@@ -28,13 +34,14 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 | mariadb   | Ja                    | 1B+       | Datenbankserver             |
 | wordpress | Ja                    | 1B+       | Content-Management-System   |
 Alle 3 Offiziel und regelmäßig autualiesiert also recht sicher.
-8. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
+
+4. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
  
 [![linuxserver/nginx](https://img.shields.io/badge/linuxserver%2Fnginx-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/linuxserver/nginx)
 Erkennbar an folgenden Merkmalen:  Kennzeichnung „Docker Official Image“ fehlt, Herausgeber steht vor dem Imagenamen, besitzt die Kennzeichnung „Sponsored OSS“. Docker Image
 Ein inoffizielles Image kann trotzdem vertrauenswürdig sein.
 
-10. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
+5. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
 
 Dort wird beschrieben wie man: einen NGINX-Container startet, eigene HTML-Webseiten bereitstellt, ein eigenes Image mit einem Dockerfile erstellt, Ports freigibt, die Konfiguration anpasst.
 
