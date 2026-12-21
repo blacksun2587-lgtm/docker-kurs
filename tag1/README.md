@@ -103,22 +103,33 @@ Lösung:
 Eine feste Versionsnummer angeben, beispielsweise nginx:1.27.3.
 Dadurch lässt sich die verwendete Softwareversion besser kontrollieren.
 
-## Teil D: Der erste Test
+## 1. Lies die Ausgabe in Ruhe. Docker erklärt darin selbst, welche vier Schritte passiert sind. Schreib sie in eigenen Worten auf.
 
-```bash
-docker run hello-world
-```
+**Antwort:**
 
-1. Lies die Ausgabe in Ruhe. Docker erklärt darin selbst, welche vier Schritte passiert sind. Schreib sie in eigenen Worten auf.
-2. Führ den Befehl noch einmal aus. Was fehlt diesmal in der Ausgabe und warum?
-3. Läuft der Container noch? Prüfe es:
+1. Der Docker-Client nimmt den Befehl entgegen und kontaktiert den Docker-Daemon.
+2. Der Docker-Daemon lädt das Image `hello-world` von Docker Hub herunter, da es lokal noch nicht vorhanden ist.
+3. Der Docker-Daemon erstellt aus dem Image einen Container und führt das enthaltene Programm aus.
+4. Der Docker-Daemon sendet die Ausgabe an den Docker-Client zurück, der sie im Terminal anzeigt.
 
-   ```bash
-   docker ps
-   docker ps -a
-   ```
+## 2. Führ den Befehl noch einmal aus. Was fehlt diesmal in der Ausgabe und warum?
 
-   Was ist der Unterschied zwischen den beiden Befehlen?
+**Antwort:**
+
+Beim zweiten Ausführen fehlt der Download des Images, da dieses bereits lokal auf dem Rechner gespeichert ist. Docker kann direkt einen neuen Container daraus erstellen und starten.
+
+## 3. Läuft der Container noch? Was ist der Unterschied zwischen den beiden Befehlen?
+
+**Antwort:**
+
+Nein, der Container läuft nicht mehr, da er seine Aufgabe erfüllt hat und sich anschließend automatisch beendet.
+
+- `docker ps` zeigt nur aktuell laufende Container an.
+- `docker ps -a` zeigt alle vorhandenen Container an, einschließlich der bereits beendeten Container.
+
+Da der Befehl `docker run hello-world` zweimal ausgeführt wurde, sollten zwei beendete Container mit dem Status `Exited (0)` angezeigt werden.
+
+`Exited (0)` bedeutet, dass das Programm erfolgreich und ohne Fehler beendet wurde.
 
 ## Teil E: Der erste Webserver
 
