@@ -29,8 +29,7 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 | wordpress | Ja                    | 1B+       | Content-Management-System   |
 Alle 3 Offiziel und regelmäßig autualiesiert also recht sicher.
 8. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
-
-9. 
+ 
 [![linuxserver/nginx](https://img.shields.io/badge/linuxserver%2Fnginx-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/linuxserver/nginx)
 Erkennbar an folgenden Merkmalen:  Kennzeichnung „Docker Official Image“ fehlt, Herausgeber steht vor dem Imagenamen, besitzt die Kennzeichnung „Sponsored OSS“. Docker Image
 Ein inoffizielles Image kann trotzdem vertrauenswürdig sein.
