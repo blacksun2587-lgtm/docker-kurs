@@ -29,11 +29,13 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 | nginx     | Ja                    | 1B+       | Webserver                   |
 | mariadb   | Ja                    | 1B+       | Datenbankserver             |
 | wordpress | Ja                    | 1B+       | Content-Management-System   |
+Alle 3 Offiziel und regelmäßig autualiesiert also recht sicher.
 
-Alle drei Images sind offizielle Docker-Images und an der Kennzeichnung
-„Docker Official Image“ erkennbar. Sie werden regelmäßig gepflegt und aktualisiert.
-7. 
 8. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
+[![linuxserver/nginx](https://img.shields.io/badge/linuxserver%2Fnginx-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/linuxserver/nginx)
+Erkennbar an folgenden Merkmalen:  Kennzeichnung „Docker Official Image“ fehlt, Herausgeber steht vor dem Imagenamen, besitzt die Kennzeichnung „Sponsored OSS“. Docker Image
+Ein inoffizielles Image kann trotzdem vertrauenswürdig sein.
+
 9. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
 
 ## Teil C: Tags und Versionen
