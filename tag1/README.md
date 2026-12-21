@@ -19,10 +19,22 @@ Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 Öffne https://hub.docker.com und such nach `nginx`.
 
 1. Woran erkennst du ein offizielles Image („Docker Official Image“)? Warum ist das wichtig?
-2. Wie oft wurde nginx heruntergeladen?
-3. Such zusätzlich nach `mariadb` und `wordpress`. Sind das auch offizielle Images?
-4. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
-5. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
+2. weil diese Images regelmäßig aktualisiert,überprüft und bestimmte Sicherheitsstandards erfüllt werden.
+3. Wie oft wurde nginx heruntergeladen?
+4. 1B+ über 1 Milliarde mal.
+5. Such zusätzlich nach `mariadb` und `wordpress`. Sind das auch offizielle Images?
+
+| Image     | Docker Official Image | Downloads | Funktion                    |
+| --------- | --------------------- | --------- | --------------------------- |
+| nginx     | Ja                    | 1B+       | Webserver                   |
+| mariadb   | Ja                    | 1B+       | Datenbankserver             |
+| wordpress | Ja                    | 1B+       | Content-Management-System   |
+
+Alle drei Images sind offizielle Docker-Images und an der Kennzeichnung
+„Docker Official Image“ erkennbar. Sie werden regelmäßig gepflegt und aktualisiert.
+7. 
+8. Such nach einem Image, das kein offizielles ist. Woran erkennst du den Unterschied?
+9. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
 
 ## Teil C: Tags und Versionen
 
