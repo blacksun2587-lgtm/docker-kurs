@@ -35,6 +35,7 @@ Erkennbar an folgenden Merkmalen:  Kennzeichnung „Docker Official Image“ feh
 Ein inoffizielles Image kann trotzdem vertrauenswürdig sein.
 
 10. Öffne die Seite des offiziellen nginx-Images und such den Abschnitt „How to use this image“. Was steht dort?
+
 Dort wird beschrieben wie man: einen NGINX-Container startet, eigene HTML-Webseiten bereitstellt, ein eigenes Image mit einem Dockerfile erstellt, Ports freigibt, die Konfiguration anpasst.
 
 ## Teil C: Tags und Versionen
