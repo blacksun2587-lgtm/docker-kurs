@@ -7,10 +7,10 @@ Arbeitet zu zweit. Füllt die Tabelle nach der Einführung aus. Danach vergleich
 | Frage | Virtuelle Maschine | Container |
 |---|---|---|
 | Hat ein eigenes, vollständiges Betriebssystem? |ja |nein |
-| Wie lange dauert der Start ungefähr? | | |
-| Wie groß ist so etwas ungefähr? | | |
-| Wie viele passen auf einen Rechner? | | |
-| Kann ein Windows-Programm auf einem Linux-Rechner laufen? | | |
+| Wie lange dauert der Start ungefähr? |solange der computer hochfährt |sehr schnell |
+| Wie groß ist so etwas ungefähr? |30-100GB |wenige mb |
+| Wie viele passen auf einen Rechner? | limitiert durch ressourcen|viele mehr |
+| Kann ein Windows-Programm auf einem Linux-Rechner laufen? |ja mit VM alles |NEIN |
 
 Nennt eine Situation, in der ihr lieber eine VM nehmen würdet.
 
