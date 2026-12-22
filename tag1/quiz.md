@@ -1,7 +1,7 @@
 # Quiz Tag 1
 
 1. Was teilen sich alle Container auf einem Rechner?
-   - [x] Den Arbeitsspeicher eines gemeinsamen Gastsystems
+   - [x ] Den Arbeitsspeicher eines gemeinsamen Gastsystems
    - [x ] Den Kernel des Host-Betriebssystems
    - [x ] Eine gemeinsame IP-Adresse
    - [ ] Ein gemeinsames Image
