@@ -137,27 +137,208 @@ Da der Befehl `docker run hello-world` zweimal ausgeführt wurde, sollten zwei b
 docker run -d --name web -p 8080:80 nginx:1.27
 ```
 
-1. Öffne die Seite über den Reiter „Ports“ im Browser.
-2. Spiel den Lebenszyklus durch und prüfe nach jedem Schritt mit `docker ps -a` und im Browser, was sich ändert:
+**Erklärung des Befehls**
 
-   ```bash
-   docker stop web
-   docker start web
-   docker rm web
-   ```
+| Bestandteil | Bedeutung |
+|-------------|-----------|
+| docker | Ruft Docker auf |
+| run | Erstellt und startet einen neuen Container |
+| -d | Detached Mode – Container läuft im Hintergrund |
+| --name web | Vergibt den Containernamen „web“ |
+| -p | Veröffentlicht einen Port |
+| 8080 | Port des Hosts |
+| 80 | Port innerhalb des Containers |
+| nginx | Name des Images (Webserver) |
+| 1.27 | Versions-Tag des Images |
 
-   Warum klappt `docker rm web` nicht, solange der Container läuft? Wie geht es trotzdem?
+### 1. Öffne die Seite über den Reiter „Ports“ im Browser.
 
-3. Zeichne den Lebenszyklus eines Containers als einfaches Bild: erstellt, läuft, gestoppt, gelöscht.
+**Antwort**
+
+Über den Reiter „Ports“ wird der Port 8080 im Browser geöffnet.
+
+Bei einer lokalen Installation ist der Webserver unter folgender Adresse erreichbar:
+
+http://localhost:8080
+
+Im Browser erscheint die Standardseite von nginx mit der Meldung:
+
+„Welcome to nginx!“
+
+Dies zeigt, dass der Container erfolgreich gestartet wurde und der Webserver erreichbar ist.
+
+Die Portweiterleitung 8080:80 bedeutet, dass Anfragen an Port 8080 des Hosts an Port 80 des Containers weitergeleitet werden.
+
+
+### 2. Spiel den Lebenszyklus durch und prüfe nach jedem Schritt mit `docker ps -a` und im Browser, was sich ändert.
+
+#### Schritt 1 – Container stoppen
+
+```bash
+docker stop web
+docker ps -a
+```
+
+**Erwartetes Ergebnis**
+
+- Der Container wird gestoppt.
+- Der Status wechselt von „Up“ zu „Exited“.
+- Die Webseite ist nach dem Aktualisieren nicht mehr erreichbar.
+- Der Container bleibt weiterhin gespeichert und kann erneut gestartet werden.
+
+
+#### Schritt 2 – Container starten
+
+```bash
+docker start web
+docker ps -a
+```
+
+**Erwartetes Ergebnis**
+
+- Der vorhandene Container wird erneut gestartet.
+- Der Status wechselt von „Exited“ zu „Up“.
+- Die Webseite ist wieder erreichbar.
+- Die bisherigen Einstellungen bleiben erhalten.
+
+
+#### Schritt 3 – Laufenden Container löschen
+
+```bash
+docker rm web
+docker ps -a
+```
+
+**Erwartetes Ergebnis**
+
+- Docker gibt eine Fehlermeldung aus.
+- Der Container wird nicht gelöscht.
+- Der Status bleibt „Up“.
+- Die Webseite ist weiterhin erreichbar.
+
+
+### Warum klappt `docker rm web` nicht, solange der Container läuft? Wie geht es trotzdem?
+
+**Antwort**
+
+Docker verhindert standardmäßig das Löschen eines laufenden Containers, um ein unbeabsichtigtes Beenden laufender Prozesse und mögliche Datenverluste zu vermeiden.
+
+Es gibt zwei Möglichkeiten, den Container zu löschen.
+
+**Möglichkeit 1 – Container ordnungsgemäß stoppen und anschließend löschen**
+
+```bash
+docker stop web
+docker rm web
+docker ps -a
+```
+
+Der Container wird zunächst kontrolliert beendet und anschließend gelöscht.
+
+**Möglichkeit 2 – Löschen erzwingen**
+
+```bash
+docker rm -f web
+docker ps -a
+```
+
+Das `-f` steht für „force“ (erzwingen).
+
+Der laufende Container wird sofort zwangsweise beendet und anschließend gelöscht. Dabei können ungespeicherte Daten verloren gehen.
+
+**Erwartetes Ergebnis nach dem Löschen**
+
+- Der Container wird nicht mehr unter `docker ps -a` angezeigt.
+- Die Webseite ist nicht mehr erreichbar.
+- Das ursprüngliche nginx-Image bleibt erhalten.
+- Änderungen innerhalb der beschreibbaren Containerschicht gehen verloren.
+- Separat gespeicherte Daten in Volumes bleiben normalerweise erhalten.
+
+
+### Übersicht der Zustandsänderungen
+
+| Befehl | Status bei docker ps -a | Webseite erreichbar |
+|--------|-------------------------|--------------------|
+| docker run | Up | Ja |
+| docker stop web | Exited | Nein |
+| docker start web | Up | Ja |
+| docker rm web (laufend) | Up – Fehlermeldung | Ja |
+| docker rm -f web | Nicht mehr vorhanden | Nein |
+
+
+### 3. Zeichne den Lebenszyklus eines Containers als einfaches Bild: erstellt, läuft, gestoppt, gelöscht.
+
+```mermaid
+flowchart TD
+    A["Erstellt (Created)"] -->|docker start| B["Läuft (Up)"]
+    B -->|docker stop| C["Gestoppt (Exited)"]
+    C -->|docker start| B
+    C -->|docker rm| D["Gelöscht"]
+    B -->|docker rm -f| D
+```
+
+**Erklärung**
+
+- Erstellt (Created) = Der Container wurde erstellt, aber noch nicht gestartet.
+- Läuft (Up) = Der Container ist aktiv und führt seine Anwendung aus.
+- Gestoppt (Exited) = Der Container wurde beendet, bleibt aber gespeichert.
+- Gelöscht (Removed) = Der Container wurde vollständig entfernt und muss bei Bedarf neu erstellt werden.
+
+**Merksatz**
+
+`docker run` kombiniert das Erstellen und Starten eines Containers.
+
+`docker create` + `docker start` = `docker run`
+
 
 ## Teil F: Begriffe zuordnen
 
 Ordne zu: Image, Container, Registry, Docker Engine, Tag.
 
 | Beschreibung | Begriff |
-|---|---|
-| Vorlage, aus der Container gestartet werden | |
-| Laufende Instanz einer Vorlage | |
-| Server, auf dem Vorlagen gespeichert werden, zum Beispiel Docker Hub | |
-| Programm auf dem Rechner, das Container startet und verwaltet | |
-| Versionsbezeichnung hinter dem Doppelpunkt | |
+|--------------|---------|
+| Vorlage, aus der Container gestartet werden | Image |
+| Laufende Instanz einer Vorlage | Container |
+| Server, auf dem Vorlagen gespeichert werden, zum Beispiel Docker Hub | Registry |
+| Programm auf dem Rechner, das Container startet und verwaltet | Docker Engine |
+| Versionsbezeichnung hinter dem Doppelpunkt | Tag |
+
+
+### Erklärung der Begriffe
+
+**Image**
+
+Eine schreibgeschützte Vorlage, die eine Anwendung und alle benötigten Abhängigkeiten enthält. Aus einem Image können mehrere Container erstellt werden.
+
+Beispiel: nginx:1.27
+
+
+**Container**
+
+Eine aus einem Image erstellte Instanz, die unabhängig von anderen Containern gestartet, gestoppt und gelöscht werden kann.
+
+Beispiel: Der erstellte Webserver mit dem Namen „web“.
+
+
+**Registry**
+
+Ein zentraler Speicherort für Docker-Images. Images können dort hochgeladen, gespeichert und heruntergeladen werden.
+
+Beispiel: Docker Hub.
+
+
+**Docker Engine**
+
+Die Software, die für das Erstellen, Starten, Stoppen und Verwalten von Containern zuständig ist. Sie verwaltet außerdem Images, Netzwerke und Volumes.
+
+
+**Tag**
+
+Eine Kennzeichnung, mit der verschiedene Versionen oder Varianten eines Images unterschieden werden können.
+
+Beispiele:
+
+- nginx:latest = Standard-Tag
+- nginx:1.27 = Versionsreihe 1.27
+- nginx:1.27.3 = Konkrete Versionsnummer
+- nginx:1.27-alpine = Versionsreihe 1.27 auf Alpine-Linux-Basis
